@@ -95,6 +95,6 @@ for (i in seq_along(seuratObjList)) {
   data$sample<-sampleNames[i]
   
   spatialFilename <- paste0("/exports/humgen/qmao/human_muscle/mixtool_classfication/",sampleNames[i], ".rds")
-  saveRDS(SeuratObj,spatialFilename)   
+  saveRDS(filtered_data,spatialFilename)   
 }
 
