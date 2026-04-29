@@ -9,21 +9,21 @@ set.seed(111)
 ##### Demo Dataset #######
 
 ## Rawdata
-Bx346<-Load10X_Spatial("/exports/humgen/lheezen/visium/Bx346_combined/outs/")
-Bx137<-Load10X_Spatial("/exports/humgen/lheezen/visium/Bx137_combined/outs/")
-Bx128<-Load10X_Spatial("/exports/humgen/lheezen/visium/Bx128_combined/outs/")
-Bx003<-Load10X_Spatial("/exports/humgen/lheezen/visium/Bx003_combined/outs/")
-Bx159<-Load10X_Spatial("/exports/humgen/lheezen/visium/Bx159_combined/outs/")
-Bx150<-Load10X_Spatial("/exports/humgen/lheezen/visium/Bx150_combined/outs/")
+Bx346<-Load10X_Spatial("visium/Bx346_combined/outs/")
+Bx137<-Load10X_Spatial("visium/Bx137_combined/outs/")
+Bx128<-Load10X_Spatial("visium/Bx128_combined/outs/")
+Bx003<-Load10X_Spatial("visium/Bx003_combined/outs/")
+Bx159<-Load10X_Spatial("visium/Bx159_combined/outs/")
+Bx150<-Load10X_Spatial("visium/Bx150_combined/outs/")
 
 
 ## olddata
-Bx346_old<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Bx346.rds")
-Bx003_old<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Bx003.rds")
-Bx159_old<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Bx159.rds")
-Bx150_old<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Bx150.rds")
-Bx137_old<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Bx137.rds")
-Bx128_old<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Bx128.rds")
+Bx346_old<-readRDS("human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Bx346.rds")
+Bx003_old<-readRDS("human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Bx003.rds")
+Bx159_old<-readRDS("human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Bx159.rds")
+Bx150_old<-readRDS("human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Bx150.rds")
+Bx137_old<-readRDS("human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Bx137.rds")
+Bx128_old<-readRDS("human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Bx128.rds")
 
 ## Remove the gaps
 
@@ -257,9 +257,9 @@ for (i in seq_along(seuratObjList)) {
   }
   
   composite_plot <- wrap_plots(plot_list)
-  spatialFilename <- paste0("/exports/humgen/qmao/human_muscle/mixtool_classfication/remapping/",sampleNames[i], "_module_score_classfication.tiff")
+  spatialFilename <- paste0("human_muscle/mixtool_classfication/remapping/",sampleNames[i], "_module_score_classfication.tiff")
   ggsave(filename = spatialFilename, plot = composite_plot, width = 12, height = 12)
-  spatialFilename <- paste0("/exports/humgen/qmao/human_muscle/mixtool_classfication/remapping/",sampleNames[i], ".rds")
+  spatialFilename <- paste0("human_muscle/mixtool_classfication/remapping/",sampleNames[i], ".rds")
   saveRDS(SeuratObj,spatialFilename)                                    
   
 }
