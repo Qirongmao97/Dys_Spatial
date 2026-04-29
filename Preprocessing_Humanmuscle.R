@@ -7,47 +7,27 @@ library(ggplot2)
 ####################### Loading data ########################################
 
 ## BMD
-Bx346<-Load10X_Spatial("/exports/humgen/lheezen/visium/Bx346_otherseq/outs")
-Bx177<-Load10X_Spatial("/exports/humgen/lheezen/visium/Bx177_otherseq/outs")
-Bx003<-Load10X_Spatial("/exports/humgen/lheezen/visium/Bx003_otherseq/outs")
-Bx159<-Load10X_Spatial("/exports/humgen/lheezen/visium/Bx159_otherseqandslide/outs")
+Bx346<-Load10X_Spatial("Bx346_otherseq/outs")
+Bx177<-Load10X_Spatial("Bx177_otherseq/outs")
+Bx003<-Load10X_Spatial("Bx003_otherseq/outs")
+Bx159<-Load10X_Spatial("Bx159_otherseqandslide/outs")
 
 ## DMD
-Bx150<-Load10X_Spatial("/exports/humgen/lheezen/visium/Bx150_otherseq/outs")
-Bx137<-Load10X_Spatial("/exports/humgen/lheezen/visium/Bx137_otherseq/outs")
-Bx128<-Load10X_Spatial("/exports/humgen/lheezen/visium/Bx128_otherseq/outs")
-DMD<-Load10X_Spatial("/exports/humgen/lheezen/visium/human/manspaceranger_DMD/outs/")
+Bx150<-Load10X_Spatial("Bx150_otherseq/outs")
+Bx137<-Load10X_Spatial("Bx137_otherseq/outs")
+Bx128<-Load10X_Spatial("Bx128_otherseq/outs")
+DMD<-Load10X_Spatial("manspaceranger_DMD/outs/")
 
 ## HC
-Bx435<-Load10X_Spatial("/exports/humgen/lheezen/visium/Bx435_otherseq/outs")
-MD18<-Load10X_Spatial("/exports/humgen/lheezen/visium/MD18/outs")
-MD14<-Load10X_Spatial("/exports/humgen/lheezen/visium/MD14/outs")
-HC<-Load10X_Spatial("/exports/humgen/lheezen/visium/human/manspaceranger_HC2/outs/")
-
-## IBM
-SpTr011<-Load10X_Spatial("/exports/humgen/lheezen/visium/SpTr011/outs")
-SpTr014<-Load10X_Spatial("/exports/humgen/lheezen/visium/SpTr014/outs")
-IBM<-Load10X_Spatial("/exports/humgen/lheezen/visium/human/manspaceranger_IBM/outs/")
-
-## MG
-MG061<-Load10X_Spatial("/exports/humgen/lheezen/visium/MG061/outs")
-MG079<-Load10X_Spatial("/exports/humgen/lheezen/visium/MG079/outs")
-
-## LGMD
-SpTr015<-Load10X_Spatial("/exports/humgen/lheezen/visium/SpTr015/outs")
-
-## CM
-SpTr016<-Load10X_Spatial("/exports/humgen/lheezen/visium/SpTr016/outs")
-
-## Apoe/mdx
-MD116<-Load10X_Spatial("/exports/humgen/lheezen/visium/MD116/outs")
-
-## FSHD
-FSHD<-Load10X_Spatial("/exports/humgen/lheezen/visium/human/manspaceranger_FSHD/outs/")
+Bx435<-Load10X_Spatial("Bx435_otherseq/outs")
+MD18<-Load10X_Spatial("MD18/outs")
+MD14<-Load10X_Spatial("MD14/outs")
+HC<-Load10X_Spatial("manspaceranger_HC2/outs/")
 
 
-sampleNames<-c("Bx346","Bx177","Bx003","Bx159","Bx150","Bx137","Bx128","Bx435","MD18","MD14","SpTr011","SpTr014","MG061","MG079","SpTr015","SpTr016","MD116","HC","DMD","IBM","FSHD")
-seuratObjList <- list(Bx346,Bx177,Bx003,Bx159,Bx150,Bx137,Bx128,Bx435,MD18,MD14,SpTr011,SpTr014,MG061,MG079,SpTr015,SpTr016,MD116,HC,DMD,IBM,FSHD)
+
+sampleNames<-c("Bx346","Bx177","Bx003","Bx159","Bx150","Bx137","Bx128","Bx435","MD18","MD14","HC")
+seuratObjList <- list(Bx346,Bx177,Bx003,Bx159,Bx150,Bx137,Bx128,Bx435,MD18,MD14,HC)
 
 ###################### Quality Control #########################################
 
@@ -74,44 +54,6 @@ for (i in seq_along(seuratObjList)) {
 }
 
 ################# Using manual threshold for filtering (max Gene and Feature) ###################
-
-### HC
-##Bx435 <- subset(Bx435, subset = nFeature_Spatial < 215 & nCount_Spatial < 400)
-##MD14 <- subset(MD14, subset = nFeature_Spatial < 950 & nCount_Spatial < 4000)
-##MD18 <- subset(MD18, subset = nFeature_Spatial < 1000 & nCount_Spatial < 2800)
-
-### DMD
-##Bx128 <- subset(Bx128, subset = nFeature_Spatial < 3300 & nCount_Spatial < 20000)
-##Bx137 <- subset(Bx137, subset = nFeature_Spatial < 500 & nCount_Spatial < 1100)
-##Bx150 <- subset(Bx150, subset = nFeature_Spatial < 3000 & nCount_Spatial < 20000)
-
-### BMD
-##Bx003 <- subset(Bx003, subset = nFeature_Spatial < 3000 & nCount_Spatial < 10000)
-##Bx159 <- subset(Bx159, subset = nFeature_Spatial < 2000 & nCount_Spatial < 10000)
-##Bx177 <- subset(Bx177, subset = nFeature_Spatial < 2000 & nCount_Spatial < 10000)
-##Bx346 <- subset(Bx346, subset = nFeature_Spatial < 2000 & nCount_Spatial < 7500)
-
-### IBM
-##SpTr011 <- subset(SpTr011, subset = nFeature_Spatial < 1450 & nCount_Spatial < 4000)
-##SpTr014 <- subset(SpTr014, subset = nFeature_Spatial < 2000 & nCount_Spatial < 5000)
-
-### MG
-##MG061 <- subset(MG061, subset = nFeature_Spatial < 400)
-##MG079 <- subset(MG079, subset = nFeature_Spatial < 400 & nCount_Spatial < 900)
-
-## CM
-##SpTr016 <- subset(SpTr016, subset = nFeature_Spatial < 300 & nCount_Spatial < 600)
-
-## LGMD
-##SpTr015 <- subset(SpTr015, subset = nFeature_Spatial < 400 & nCount_Spatial < 1000)
-
-## FSHD2 (not sure)
-
-
-## Update the object list after filtering
-
-##seuratObjList <- list(Bx346,Bx177,Bx003,Bx159,Bx150,Bx137,Bx128,Bx435,MD18,MD14,SpTr011,SpTr014,MG061,MG079,SpTr015,SpTr016,MD116,HC,DMD,IBM,FSHD)
-
 
 ################# Pre-processing and clustering ###################
 
