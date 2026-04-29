@@ -1,11 +1,9 @@
-# Spatial analysis of histopathological alterations across human muscles in different NMDs
+# Unraveling the spatial landscape of dystrophinopathies: a transcriptomic approach to Becker and Duchenne muscular dystrophies
 
-## Something needs to be noticed
 
-- Mitochondrial gene remain/removal?
 
-## Code Repository
-The code repository is located at  ```I:\lab-j\LauraH\Visium_human_data\Results_Qirong\Codes```
+
+
 
 ## R Package version 
 
