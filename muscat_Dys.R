@@ -14,22 +14,22 @@ library(openxlsx)
 ####################### Loading data ########################################
 
 ## BMD
-Bx346<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/deconvolution_label/Remapping/Bx346.rds")
-Bx177<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/deconvolution_label/Remapping/Bx177.rds")
-Bx003<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/deconvolution_label/Remapping/Bx003.rds")
-Bx159<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/deconvolution_label/Remapping/Bx159.rds")
+Bx346<-readRDS("Bx346.rds")
+Bx177<-readRDS("Bx177.rds")
+Bx003<-readRDS("Bx003.rds")
+Bx159<-readRDS("Bx159.rds")
 
 ## DMD
-Bx150<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/deconvolution_label/Remapping/Bx150.rds")
-Bx137<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/deconvolution_label/Remapping/Bx137.rds")
-Bx128<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/deconvolution_label/Remapping/Bx128.rds")
-DMD<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/deconvolution_label/Remapping/DMD.rds")
+Bx150<-readRDS("Bx150.rds")
+Bx137<-readRDS("Bx137.rds")
+Bx128<-readRDS("Bx128.rds")
+DMD<-readRDS("DMD.rds")
 
 ## HC
-Bx435<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/deconvolution_label/Remapping/Bx435.rds")
-MD18<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/deconvolution_label/Remapping/MD18.rds")
-MD14<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/deconvolution_label/Remapping/MD14.rds")
-HC<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/deconvolution_label/Remapping/HC.rds")
+Bx435<-readRDS("Bx435.rds")
+MD18<-readRDS("/MD18.rds")
+MD14<-readRDS("MD14.rds")
+HC<-readRDS("HC.rds")
 
 
 ## Switch NMD Annotation
@@ -103,14 +103,14 @@ for (name in names(tbl)) {
   name_with_underscores <- gsub(" ", "_", name)
   
   # Define folder path and output file
-  output_dir <- "/exports/humgen/qmao/human_muscle/Differential Expression/Cluster_level/HC_DYS"
+  output_dir <- "human_muscle/Differential Expression/Cluster_level/HC_DYS"
   
   # Create the folder if it doesn't exist
   if (!dir.exists(output_dir)) {
     dir.create(output_dir, recursive = TRUE)
   }
   
-  write.csv(gene_matrix,paste0("/exports/humgen/qmao/human_muscle/Differential Expression/Cluster_level/HC_DYS/",name_with_underscores,".csv"))
+  write.csv(gene_matrix,paste0("human_muscle/Differential Expression/Cluster_level/HC_DYS/",name_with_underscores,".csv"))
 }
 
 
@@ -155,13 +155,13 @@ for (name in names(tbl)) {
   name_with_underscores <- gsub(" ", "_", name)
   
   # Define folder path and output file
-  output_dir <- "/exports/humgen/qmao/human_muscle/Differential Expression/Sample_level/HC_DYS"
+  output_dir <- "human_muscle/Differential Expression/Sample_level/HC_DYS"
   
   # Create the folder if it doesn't exist
   if (!dir.exists(output_dir)) {
     dir.create(output_dir, recursive = TRUE)
   }
   
-  write.csv(gene_matrix,paste0("/exports/humgen/qmao/human_muscle/Differential Expression/Sample_level/HC_DYS/",name_with_underscores,".csv"))
+  write.csv(gene_matrix,paste0("human_muscle/Differential Expression/Sample_level/HC_DYS/",name_with_underscores,".csv"))
 }
 
