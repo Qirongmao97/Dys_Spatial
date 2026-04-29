@@ -9,29 +9,29 @@ set.seed(2024)
 ########## Spatial transcriptomics data #####################
 
 ## BMD
-Bx346<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Remapping/Bx346.rds")
-Bx177<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Bx177.rds")
-Bx003<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Remapping/Bx003.rds")
-Bx159<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Remapping/Bx159.rds")
+Bx346<-readRDS("human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Remapping/Bx346.rds")
+Bx177<-readRDS("human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Bx177.rds")
+Bx003<-readRDS("human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Remapping/Bx003.rds")
+Bx159<-readRDS("human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Remapping/Bx159.rds")
 
 ## DMD
-Bx150<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Remapping/Bx150.rds")
-Bx137<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Remapping/Bx137.rds")
-Bx128<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Remapping/Bx128.rds")
-DMD<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/DMD.rds")
+Bx150<-readRDS("human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Remapping/Bx150.rds")
+Bx137<-readRDS("human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Remapping/Bx137.rds")
+Bx128<-readRDS("human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Remapping/Bx128.rds")
+DMD<-readRDS("human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/DMD.rds")
 
 ## HC
-Bx435<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Bx435.rds")
-MD18<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/MD18.rds")
-MD14<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/MD14.rds")
-HC<-readRDS("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/HC.rds")
+Bx435<-readRDS("human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Bx435.rds")
+MD18<-readRDS("human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/MD18.rds")
+MD14<-readRDS("human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/MD14.rds")
+HC<-readRDS("human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/HC.rds")
 
 
 
 
 
 
-integrated<-readRDS("/exports/archive/hg-exon-skip/Qirong/Human_muscle_snRNAseq/Newcastle_snRNAseq/Integrated.rds")
+integrated<-readRDS("Human_muscle_snRNAseq/Newcastle_snRNAseq/Integrated.rds")
 integrated@meta.data$annotation<-Idents(integrated)
 integrated=subset(x=integrated,subset= annotation == "B/T cells",invert=TRUE)
 DimPlot(integrated)
@@ -56,7 +56,7 @@ top_50_per_cluster <- df_markers%>%
   top_n(50, avg_log2FC) %>%
   ungroup()
 
-write.csv(top_50_per_cluster,"/exports/humgen/Top50_marker_noBT.csv")
+write.csv(top_50_per_cluster,"Top50_marker_noBT.csv")
 
 ########### Loading marker genes ##############
 
@@ -149,7 +149,7 @@ for (i in seq_along(seuratObjList)) {
   
   spot_proportions$Deconv_annotation<-colnames(spot_proportions)[apply(spot_proportions,1,which.max)]
   SeuratObj<- AddMetaData(object=SeuratObj, metadata=spot_proportions["Deconv_annotation"])
-  write.csv(spot_proportions,paste0("/exports/humgen/qmao/human_muscle/CARD/CARD_custom/Result_Top50_marker/Remapping/",sampleNames[i], "_proportion.csv"))
+  write.csv(spot_proportions,paste0("human_muscle/CARD/CARD_custom/Result_Top50_marker/Remapping/",sampleNames[i], "_proportion.csv"))
   
   
   assign(sampleNames[[i]], SeuratObj)
@@ -157,7 +157,7 @@ for (i in seq_along(seuratObjList)) {
   SeuratObj<- AddMetaData(object=SeuratObj, metadata=CARD_obj@Proportion_CARD)
   SeuratObj=subset(SeuratObj,cells=rownames(CARD_obj@Proportion_CARD))
   
-  saveRDS(SeuratObj,paste0("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/deconvolution_label/Remapping/",sampleNames[i], ".rds"))
+  saveRDS(SeuratObj,paste0("human_muscle/mixtool_classfication/gap_filtered/deconvolution_label/Remapping/",sampleNames[i], ".rds"))
   ##spatialPlot_allscaled=SpatialFeaturePlot(SeuratObj,features = unique(sc_meta$annotation),keep.scale = "all")
   ##spatialFilename_allscaled <- paste0("/exports/humgen/qmao/human_muscle/CARD/CARD_custom/Result_Top50_marker/all_scaled/",sampleNames[i], "_spatial_deconvolution.tiff")
   ##ggsave(filename = spatialFilename_allscaled, plot = spatialPlot_allscaled, width = 14, height = 12, dpi = 300)
@@ -178,7 +178,7 @@ for (i in seq_along(seuratObjList)) {
       ) 
     
     # Save the plot
-    plot_directory<-paste0("/exports/humgen/qmao/human_muscle/CARD/CARD_custom/deconvolution_result/Remapping/",sampleNames[i],"/")
+    plot_directory<-paste0("human_muscle/CARD/CARD_custom/deconvolution_result/Remapping/",sampleNames[i],"/")
     
     if (!dir.exists(plot_directory)) {
       dir.create(plot_directory)
@@ -232,7 +232,7 @@ Percentage_plot= ggplot(percentage, aes(x = Sample, y = Percentage,fill= Annotat
   labs(x = "Sample", y = "Percentages") +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
-spatialFilename <- paste0("/exports/humgen/qmao/human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Remapping/Deconvolution_Percentage_plot.tiff")
+spatialFilename <- paste0("human_muscle/mixtool_classfication/gap_filtered/low_count_filtered/Remapping/Deconvolution_Percentage_plot.tiff")
 ggsave(filename = spatialFilename, plot = Percentage_plot,width = 18.42, height = 10.14, dpi = 300) 
 
 
