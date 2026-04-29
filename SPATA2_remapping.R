@@ -6,37 +6,37 @@ library(tidyverse)
 
 ###################### Loading data with fatmask #########################
 
-Bx003_fatmask<-loadSpataObject(paste0("/exports/humgen/qmao/human_muscle/SPATA2/result/Bx003.rds"), verbose = TRUE, update = TRUE)
-Bx150_fatmask<-loadSpataObject(paste0("/exports/humgen/qmao/human_muscle/SPATA2/result/Bx150.rds"), verbose = TRUE, update = TRUE)
-Bx159_fatmask<-loadSpataObject(paste0("/exports/humgen/qmao/human_muscle/SPATA2/result/Bx159.rds"), verbose = TRUE, update = TRUE)
-Bx177_fatmask<-loadSpataObject(paste0("/exports/humgen/qmao/human_muscle/SPATA2/result/Bx177.rds"), verbose = TRUE, update = TRUE)
-Bx128_fatmask<-loadSpataObject(paste0("/exports/humgen/qmao/human_muscle/SPATA2/result/Bx128.rds"), verbose = TRUE, update = TRUE)
+Bx003_fatmask<-loadSpataObject(paste0("human_muscle/SPATA2/result/Bx003.rds"), verbose = TRUE, update = TRUE)
+Bx150_fatmask<-loadSpataObject(paste0("human_muscle/SPATA2/result/Bx150.rds"), verbose = TRUE, update = TRUE)
+Bx159_fatmask<-loadSpataObject(paste0("human_muscle/SPATA2/result/Bx159.rds"), verbose = TRUE, update = TRUE)
+Bx177_fatmask<-loadSpataObject(paste0("human_muscle/SPATA2/result/Bx177.rds"), verbose = TRUE, update = TRUE)
+Bx128_fatmask<-loadSpataObject(paste0("human_muscle/SPATA2/result/Bx128.rds"), verbose = TRUE, update = TRUE)
 
 ##################### Loading the remapped data #########################
 
 
 object_Bx003 <-
   initiateSpataObjectVisium(
-    directory_visium = "/exports/humgen/lheezen/visium/Bx003_combined/outs/", # the directory of Sample_to_annotate
+    directory_visium = "visium/Bx003_combined/outs/", # the directory of Sample_to_annotate
     sample_name = "Bx003" ## name will change based on the Sample_to_annotate name
   )
 
 object_Bx150 <-
   initiateSpataObjectVisium(
-    directory_visium = "/exports/humgen/lheezen/visium/Bx150_combined/outs/", # the directory of Sample_to_annotate
+    directory_visium = "visium/Bx150_combined/outs/", # the directory of Sample_to_annotate
     sample_name = "Bx150" ## name will change based on the Sample_to_annotate name
   )
 
 object_Bx159 <-
   initiateSpataObjectVisium(
-    directory_visium = "/exports/humgen/lheezen/visium/Bx159_combined/outs/", # the directory of Sample_to_annotate
+    directory_visium = "visium/Bx159_combined/outs/", # the directory of Sample_to_annotate
     sample_name = "Bx159" ## name will change based on the Sample_to_annotate name
   )
 
 
 object_Bx128 <-
   initiateSpataObjectVisium(
-    directory_visium = "/exports/humgen/lheezen/visium/Bx128_combined/outs/", # the directory of Sample_to_annotate
+    directory_visium = "/visium/Bx128_combined/outs/", # the directory of Sample_to_annotate
     sample_name = "Bx128" ## name will change based on the Sample_to_annotate name
   )
 
@@ -73,8 +73,8 @@ object_Bx128@spatial@annotations <-Bx128_fatmask@spatial@annotations
 
 #################### Saving objects #####################################
 
-saveSpataObject(object_Bx003,directory_spata = paste0("/exports/humgen/qmao/human_muscle/SPATA2/result_remapping/Bx003.rds"))
-saveSpataObject(object_Bx150,directory_spata = paste0("/exports/humgen/qmao/human_muscle/SPATA2/result_remapping/Bx150.rds"))
-saveSpataObject(object_Bx159,directory_spata = paste0("/exports/humgen/qmao/human_muscle/SPATA2/result_remapping/Bx159.rds"))
-saveSpataObject(object_Bx128,directory_spata = paste0("/exports/humgen/qmao/human_muscle/SPATA2/result_remapping/Bx128.rds"))
-saveSpataObject(Bx177_fatmask,directory_spata = paste0("/exports/humgen/qmao/human_muscle/SPATA2/result_remapping/Bx177.rds"))
+saveSpataObject(object_Bx003,directory_spata = paste0("human_muscle/SPATA2/result_remapping/Bx003.rds"))
+saveSpataObject(object_Bx150,directory_spata = paste0("human_muscle/SPATA2/result_remapping/Bx150.rds"))
+saveSpataObject(object_Bx159,directory_spata = paste0("human_muscle/SPATA2/result_remapping/Bx159.rds"))
+saveSpataObject(object_Bx128,directory_spata = paste0("/human_muscle/SPATA2/result_remapping/Bx128.rds"))
+saveSpataObject(Bx177_fatmask,directory_spata = paste0("human_muscle/SPATA2/result_remapping/Bx177.rds"))
